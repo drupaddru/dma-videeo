@@ -1,0 +1,155 @@
+/* DMA animation - styles */
+:root {
+  --bg: #0b1020;
+  --panel: #131c33;
+  --text: #e5ecff;
+  --muted: #94a3b8;
+  --cpu: #38bdf8; --mem: #4ade80; --io: #c084fc; --dma: #fb923c;
+  --amber: #fbbf24; --green: #4ade80; --red: #f87171; --cyan: #22d3ee;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; }
+
+.top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 10px 22px; background: #0e1630; border-bottom: 1px solid #1f2b4d; flex-wrap: wrap; }
+.top h1 { margin: 0; font-size: 20px; }
+.top span { color: var(--muted); font-size: 14px; }
+main { max-width: 1280px; margin: 0 auto; padding: 14px; }
+
+/* ---------- stage ---------- */
+.stage { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
+  border-radius: 12px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+.stage:fullscreen { border-radius: 0; max-width: none; }
+#svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.subs { position: absolute; left: 50%; bottom: 3.2%; transform: translateX(-50%);
+  max-width: 92%; width: max-content; padding: .3em .8em; background: rgba(0,0,0,.74); color: #fff;
+  font-size: clamp(12px, 1.95vw, 28px); line-height: 1.3; text-align: center; border-radius: 8px;
+  pointer-events: none; min-height: 1.3em; opacity: 0; transition: opacity .2s; }
+.subs.show { opacity: 1; }
+
+.start { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  font-size: clamp(16px, 2.4vw, 28px); padding: .7em 1.4em; border: 0; border-radius: 999px;
+  background: linear-gradient(135deg, #fb923c, #f43f5e); color: #fff; cursor: pointer;
+  box-shadow: 0 6px 24px rgba(251,146,60,.5); z-index: 5; }
+.start:hover { filter: brightness(1.1); }
+.start.hidden { display: none; }
+
+/* ---------- svg text ---------- */
+svg text { fill: var(--text); font-family: "Segoe UI", system-ui, Arial, sans-serif; }
+.off { opacity: 0; pointer-events: none; }
+.scene, #bannerG, .wire, #dmacG, #iodmacG, #info, .slot, .slotT, .tlx, .card, .sumi { transition: opacity .5s ease; }
+.scene { opacity: 1; }
+.scene.off { visibility: hidden; transition: opacity .35s ease, visibility 0s .35s; }
+
+.bannerBox { fill: #1b2748; stroke: #34467a; stroke-width: 1.5; }
+.banner { font-size: 25px; font-weight: 600; fill: #fff; }
+
+.t-kicker { font-size: 24px; letter-spacing: 4px; fill: #7dd3fc; }
+.t-big { font-size: 78px; font-weight: 800; fill: #fff; }
+.t-orange { fill: var(--dma); }
+.t-sub { font-size: 34px; fill: #cbd5e1; }
+.t-small { font-size: 21px; fill: var(--muted); }
+.mini { fill: #0f1b34; stroke-width: 3; }
+.miniT { font-size: 22px; font-weight: 700; }
+.cpuC { --c: var(--cpu); } .memC { --c: var(--mem); } .ioC { --c: var(--io); } .dmaC { --c: var(--dma); }
+.arC { --c: var(--cyan); } .wcC { --c: var(--amber); } .scrC { --c: var(--green); }
+.mini { stroke: var(--c); }
+.titleLine { stroke: #64748b; stroke-width: 3; stroke-dasharray: 8 8; animation: dash 1.2s linear infinite; }
+
+/* boxes */
+.box rect.main, .reg rect.main { fill: #0f1b34; stroke: var(--c); stroke-width: 2.5; transition: stroke-width .3s, fill .3s; }
+.box.hl, .reg.hl { filter: url(#glow); }
+.box.hl rect.main, .reg.hl rect.main { stroke-width: 5; fill: #17264a; }
+.boxT { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+.boxS { font-size: 14px; fill: var(--muted); }
+.boxS2 { font-size: 16px; fill: #d8c4f5; }
+.stbox { fill: #0a1226; stroke: #2b3b66; }
+.stT { font-size: 16px; fill: #fde68a; font-weight: 600; }
+.stT.sm { font-size: 14px; }
+.disk { fill: #1e1b3a; stroke: var(--io); stroke-width: 3; }
+.disk2 { fill: var(--io); }
+.regL { font-size: 13px; fill: #cbd5e1; }
+.regV { font-size: 16px; font-family: Consolas, "Courier New", monospace; font-weight: 700; fill: #fff; }
+.ctl { fill: #1c2540; stroke: #34467a; }
+.ctlT { font-size: 12px; fill: var(--muted); }
+
+/* memory cells */
+.mcell { fill: #0a1226; stroke: #2d6a4a; stroke-width: 1.5; transition: fill .4s, stroke .4s; }
+.mcell.on { fill: #14532d; stroke: var(--mem); }
+.mtxt { font-size: 14px; font-family: Consolas, "Courier New", monospace; fill: #bbf7d0; }
+
+/* bus + wires */
+.busline { stroke: #64748b; stroke-width: 10; stroke-linecap: round; }
+.busG.hl { filter: url(#glow); }
+.busG.hl .busline { stroke: #e2e8f0; }
+.busT { font-size: 13px; fill: var(--muted); letter-spacing: 1px; }
+.stub { stroke: #64748b; stroke-width: 6; }
+.plainwire { fill: none; stroke: #64748b; stroke-width: 6; stroke-dasharray: 2 0; }
+.wireLine { fill: none; stroke-width: 3; }
+.wireLine.thick { stroke-width: 5; }
+.wireLine.amber { stroke: var(--amber); } .wireLine.green { stroke: var(--green); }
+.wireLine.red { stroke: var(--red); } .wireLine.cyan { stroke: var(--cyan); }
+.wireLine.purple { stroke: var(--io); }
+.wl { font-size: 13px; font-weight: 700; }
+.amberT { fill: var(--amber); } .greenT { fill: var(--green); } .redT { fill: var(--red); }
+.cyanT { fill: var(--cyan); } .purpleT { fill: var(--io); }
+.wire { opacity: .5; }
+.wire.live, .wire.hl { opacity: 1; }
+.wire.off { opacity: 0; }
+.wire.live .wireLine { stroke-dasharray: 10 6; animation: dash .8s linear infinite; }
+.wire.hl { filter: url(#glow); }
+@keyframes dash { to { stroke-dashoffset: -32; } }
+
+/* packets */
+.pk circle { stroke: #fff; stroke-width: 2; }
+.pk text { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #0b1020; stroke-width: 4px; }
+
+/* info panel */
+.infoBg { fill: #0f1b34; stroke: #34467a; stroke-width: 2; }
+.infoT { font-size: 21px; font-weight: 700; fill: var(--dma); }
+.infoL { font-size: 17px; fill: #e2e8f0; }
+
+/* timeline scene */
+.slot { stroke-width: 2; }
+.slot.cpu { fill: #0c4a6e; stroke: var(--cpu); }
+.slot.dma { fill: #7c2d12; stroke: var(--dma); }
+.slotT { font-size: 15px; font-weight: 700; }
+.tlLegend { font-size: 20px; fill: #cbd5e1; }
+.tlx { font-size: 16px; fill: #fdba74; font-weight: 700; }
+.tlBr { fill: none; stroke: #fdba74; stroke-width: 3; }
+.tlInfoT { font-size: 30px; font-weight: 800; fill: var(--dma); }
+.tlInfoL { font-size: 26px; fill: #e2e8f0; }
+.tlAxis { font-size: 18px; fill: var(--muted); }
+
+/* advantage cards */
+.card rect { fill: #0f1b34; stroke: #34467a; stroke-width: 2; }
+.card .num { fill: var(--dma); }
+.cardT { font-size: 25px; font-weight: 700; }
+.cardL { font-size: 18px; fill: #cbd5e1; }
+.cardN { font-size: 24px; font-weight: 800; fill: #0b1020; }
+
+/* summary */
+.sumDot { fill: var(--dma); }
+.sumT { font-size: 27px; }
+.thank { font-size: 64px; font-weight: 800; fill: var(--dma); }
+
+/* ---------- controls ---------- */
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px;
+  padding: 10px 12px; background: var(--panel); border-radius: 10px; }
+.controls button, .controls select { background: #1e2b4f; color: var(--text); border: 1px solid #34467a;
+  border-radius: 8px; padding: 7px 12px; font-size: 14px; cursor: pointer; }
+.controls button:hover { background: #2a3b6b; }
+.controls label { font-size: 14px; color: #cbd5e1; display: flex; align-items: center; gap: 4px; }
+.controls input[type=range] { flex: 1 1 200px; min-width: 120px; accent-color: var(--dma); }
+.time { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 14px; }
+.hint { color: var(--muted); font-size: 13px; margin: 8px 2px; }
+
+/* render mode (used for frame-by-frame video export) */
+body.render .top, body.render .controls, body.render .hint, body.render .start { display: none; }
+body.render main { max-width: none; padding: 0; }
+body.render .stage { border-radius: 0; box-shadow: none; }
+body.render *, body.render *::before { transition: none !important; animation: none !important; }
+
+@media (max-width: 720px) { .banner { font-size: 22px; } .controls select#selVoice { max-width: 140px; } }

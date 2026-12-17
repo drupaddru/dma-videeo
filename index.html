@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DMA Studio - DDCO Module 4</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>DMA Studio <small style="font-weight:400;color:#94a3b8">DDCO &middot; Module 4 &middot; Section 4.7</small></h1>
+  <nav>
+    <button data-tab="learn" class="active">Learn</button>
+    <button data-tab="concepts">Concepts</button>
+    <button data-tab="explore">Explore</button>
+    <button data-tab="quiz">Quiz</button>
+  </nav>
+  <a href="video.html">Plain video player</a>
+</header>
+
+<main class="studioGrid"><section class="leftCol">
+  <div id="stage" class="stage">
+    <svg id="svg" viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img"
+         aria-label="Animated diagram of Direct Memory Access">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#0b1020"/><stop offset="1" stop-color="#18264a"/>
+        </linearGradient>
+        <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="6" result="b"/>
+          <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+        <marker id="ah-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#fbbf24"/></marker>
+        <marker id="ah-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#4ade80"/></marker>
+        <marker id="ah-red"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#f87171"/></marker>
+        <marker id="ah-cyan"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#22d3ee"/></marker>
+        <marker id="ah-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10z" fill="#c084fc"/></marker>
+      </defs>
+
+      <rect width="1280" height="720" fill="url(#bg)"/>
+
+      <!-- Top banner (step / topic caption) -->
+      <g id="bannerG" class="off">
+        <rect x="40" y="14" width="1200" height="48" rx="12" class="bannerBox"/>
+        <text id="banner" x="640" y="46" text-anchor="middle" class="banner"></text>
+      </g>
+
+      <!-- ===================== SCENE: TITLE ===================== -->
+      <g id="g_title" class="scene off">
+        <text x="640" y="150" text-anchor="middle" class="t-kicker">DIGITAL DESIGN AND COMPUTER ORGANIZATION</text>
+        <text x="640" y="260" text-anchor="middle" class="t-big">Direct Memory Access</text>
+        <text x="640" y="335" text-anchor="middle" class="t-big t-orange">(DMA)</text>
+        <text x="640" y="405" text-anchor="middle" class="t-sub">Module 4 &middot; Section 4.7</text>
+        <g class="titleIcons" transform="translate(0,-15)">
+          <rect x="330" y="450" width="130" height="70" rx="12" class="mini cpuC"/><text x="395" y="493" text-anchor="middle" class="miniT">CPU</text>
+          <rect x="575" y="450" width="130" height="70" rx="12" class="mini dmaC"/><text x="640" y="493" text-anchor="middle" class="miniT">DMAC</text>
+          <rect x="820" y="450" width="130" height="70" rx="12" class="mini memC"/><text x="885" y="493" text-anchor="middle" class="miniT">MEMORY</text>
+          <line x1="460" y1="485" x2="575" y2="485" class="titleLine"/>
+          <line x1="705" y1="485" x2="820" y2="485" class="titleLine"/>
+        </g>
+        <!-- EDIT THE LINE BELOW with your own name / USN / department -->
+        <text x="640" y="552" text-anchor="middle" class="t-small">Presented by: Your Name &middot; USN &middot; Department of Computer Science &amp; Engineering</text>
+      </g>
+
+      <!-- ===================== SCENE: MAIN SYSTEM ===================== -->
+      <g id="g_main" class="scene off" transform="translate(0,70)">
+
+        <!-- System bus -->
+        <g id="bus" class="busG">
+          <line class="busline" x1="60" y1="235" x2="1220" y2="235"/>
+          <text x="900" y="222" text-anchor="middle" class="busT">SYSTEM BUS (Address &middot; Data &middot; Control)</text>
+        </g>
+        <line class="stub" x1="170" y1="200" x2="170" y2="235"/>
+        <line class="stub" x1="1110" y1="200" x2="1110" y2="235"/>
+
+        <!-- CPU -->
+        <g id="cpu" class="box cpuC">
+          <rect class="main" x="60" y="60" width="220" height="140" rx="14"/>
+        </g>
+        <text x="170" y="92" text-anchor="middle" class="boxT">CPU</text>
+        <text x="170" y="112" text-anchor="middle" class="boxS">Central Processing Unit</text>
+        <rect x="76" y="130" width="188" height="52" rx="8" class="stbox"/>
+        <text id="cpu_st" x="170" y="162" text-anchor="middle" class="stT">Running program</text>
+
+        <!-- Memory -->
+        <g id="mem" class="box memC">
+          <rect class="main" x="1000" y="60" width="220" height="140" rx="14"/>
+        </g>
+        <text x="1110" y="82" text-anchor="middle" class="boxT">MAIN MEMORY</text>
+        <g id="memrows"></g>
+
+        <!-- I/O device -->
+        <g id="io" class="box ioC">
+          <rect class="main" x="60" y="330" width="220" height="140" rx="14"/>
+        </g>
+        <text x="170" y="358" text-anchor="middle" class="boxT">I/O DEVICE</text>
+        <circle cx="112" cy="397" r="24" class="disk"/><circle cx="112" cy="397" r="8" class="disk2"/>
+        <text x="150" y="403" class="boxS2">Hard Disk</text>
+        <rect x="76" y="428" width="188" height="30" rx="8" class="stbox"/>
+        <text id="io_st" x="170" y="449" text-anchor="middle" class="stT sm">Idle</text>
+
+        <!-- Link I/O -> bus when there is NO DMA controller (programmed I/O) -->
+        <g id="iobusG">
+          <polyline points="280,420 400,420 400,235" class="plainwire"/>
+        </g>
+
+        <!-- I/O <-> DMAC lines -->
+        <g id="iodmacG" class="off">
+          <line x1="280" y1="350" x2="494" y2="350" class="wireLine cyan" marker-end="url(#ah-cyan)"/>
+          <text x="388" y="342" text-anchor="middle" class="wl cyanT">DREQ</text>
+          <line x1="494" y1="380" x2="286" y2="380" class="wireLine cyan" marker-end="url(#ah-cyan)"/>
+          <text x="388" y="373" text-anchor="middle" class="wl cyanT">DACK</text>
+          <line x1="280" y1="420" x2="494" y2="420" class="wireLine purple thick" marker-end="url(#ah-purple)"/>
+          <text x="388" y="440" text-anchor="middle" class="wl purpleT">Data</text>
+        </g>
+
+        <!-- Dedicated CPU <-> DMAC control wires -->
+        <g id="w_br" class="wire off">
+          <polyline points="540,270 540,150 286,150" class="wireLine amber" marker-end="url(#ah-amber)"/>
+          <text x="410" y="143" text-anchor="middle" class="wl amberT">BR (Bus Request)</text>
+        </g>
+        <g id="w_bg" class="wire off">
+          <polyline points="280,110 580,110 580,264" class="wireLine green" marker-end="url(#ah-green)"/>
+          <text x="410" y="103" text-anchor="middle" class="wl greenT">BG (Bus Grant)</text>
+        </g>
+        <g id="w_int" class="wire off">
+          <polyline points="620,270 620,175 286,175" class="wireLine red" marker-end="url(#ah-red)"/>
+          <text x="410" y="195" text-anchor="middle" class="wl redT">INT (Interrupt)</text>
+        </g>
+
+        <!-- DMA controller -->
+        <g id="dmacG" class="off">
+          <line class="stub" x1="700" y1="235" x2="700" y2="270"/>
+          <g id="dmac" class="box dmaC"><rect class="main" x="500" y="270" width="280" height="210" rx="14"/></g>
+          <text x="640" y="296" text-anchor="middle" class="boxT">DMA CONTROLLER</text>
+
+          <g id="ar" class="reg arC"><rect class="main" x="520" y="308" width="240" height="40" rx="8"/></g>
+          <text x="532" y="324" class="regL">Address Register (AR)</text>
+          <text id="ar_v" x="748" y="341" text-anchor="end" class="regV">&mdash;</text>
+
+          <g id="wc" class="reg wcC"><rect class="main" x="520" y="354" width="240" height="40" rx="8"/></g>
+          <text x="532" y="370" class="regL">Word Count Register (WC)</text>
+          <text id="wc_v" x="748" y="387" text-anchor="end" class="regV">&mdash;</text>
+
+          <g id="scr" class="reg scrC"><rect class="main" x="520" y="400" width="240" height="40" rx="8"/></g>
+          <text x="532" y="416" class="regL">Status &amp; Control Register</text>
+          <text id="scr_v" x="748" y="433" text-anchor="end" class="regV">&mdash;</text>
+
+          <rect x="520" y="448" width="240" height="22" rx="6" class="ctl"/>
+          <text x="640" y="464" text-anchor="middle" class="ctlT">Control Logic</text>
+        </g>
+
+        <!-- Info panel (filled by the script) -->
+        <g id="info" class="off"></g>
+
+        <!-- invisible motion paths used by the moving packets -->
+        <g id="paths" fill="none" stroke="none">
+          <path id="p_io_dmac" d="M280,420 L500,420"/>
+          <path id="p_dreq"    d="M280,350 L500,350"/>
+          <path id="p_dack"    d="M500,380 L280,380"/>
+          <path id="p_cpu_dmac" d="M170,200 L170,235 L700,235 L700,270"/>
+          <path id="p_dmac_mem" d="M700,270 L700,235 L1110,235 L1110,200"/>
+          <path id="p_br"  d="M540,270 L540,150 L280,150"/>
+          <path id="p_bg"  d="M280,110 L580,110 L580,270"/>
+          <path id="p_int" d="M620,270 L620,175 L280,175"/>
+          <path id="p_prog1" d="M280,420 L400,420 L400,235 L170,235 L170,200"/>
+          <path id="p_prog2" d="M170,200 L170,235 L1110,235 L1110,200"/>
+        </g>
+        <g id="packets"></g>
+      </g>
+
+      <!-- ===================== SCENE: TIMELINE (modes) ===================== -->
+      <g id="g_timeline" class="scene off" transform="translate(0,70)"></g>
+
+      <!-- ===================== SCENE: ADVANTAGES ===================== -->
+      <g id="g_adv" class="scene off" transform="translate(0,70)"></g>
+
+      <!-- ===================== SCENE: SUMMARY ===================== -->
+      <g id="g_summary" class="scene off" transform="translate(0,70)"></g>
+    </svg>
+
+    <div id="subs" class="subs"></div>
+    <button id="startBtn" class="start">&#9654;&nbsp; Start the DMA Studio</button>
+  </div>
+
+  <div class="controls" id="controls">
+    <button id="btnPlay" title="Play / Pause (Space)">&#9654; Play</button>
+    <button id="btnPrev" title="Previous scene (Left arrow)">&#9198; Prev</button>
+    <button id="btnNext" title="Next scene (Right arrow)">Next &#9197;</button>
+    <button id="btnRestart" title="Restart">&#8635; Restart</button>
+    <select id="selScene" title="Jump to scene"></select>
+    <input id="seek" type="range" min="0" value="0" step="1" title="Seek">
+    <span id="timeLbl" class="time">00:00 / 00:00</span>
+    <label><input type="checkbox" id="chkNarr" checked> AI voice</label>
+    <label><input type="checkbox" id="chkSubs" checked> Subtitles</label>
+    <select id="selSpeed" title="Speed">
+      <option value="0.8">0.8x</option><option value="1" selected>1x</option>
+      <option value="1.25">1.25x</option><option value="1.5">1.5x</option>
+    </select>
+    <select id="selVoice" title="Narration voice"></select>
+    <button id="btnFull" title="Presentation / recording mode (F)">&#9974; Present</button>
+  </div>
+  <p class="hint">Space = play/pause &nbsp;&middot;&nbsp; &larr; &rarr; = previous/next scene &nbsp;&middot;&nbsp; F = full-screen.
+     The AI voice uses your browser's free built-in speech engine.</p>
+  <div class="controls2">
+    <button id="btnTest">&#128266; Test Voice</button>
+    <label><input type="checkbox" id="chkSfx" checked> UI Sound FX</label>
+    <span id="voiceMsg">Voice ready.</span>
+  </div>
+  </section>
+  <aside class="rightCol">
+    <section id="tab-learn" class="panel">
+      <div class="panelHead"><h2>Guided Slow-Mo Lessons</h2><span id="lessonCount">1 / 3</span></div>
+      <div id="lessonChips" class="chips"></div>
+      <div id="stepCard" class="stepCard"></div>
+      <div class="btnRow">
+        <button id="lsPrev">&#9198; Prev</button><button id="lsPlay">&#9654; Play</button>
+        <button id="lsNext">Next &#9197;</button><button id="lsReset">&#8635; Reset</button>
+        <button id="lsReplay">&#128266; Replay Step</button>
+        <label><input type="checkbox" id="lsAuto"> Autoplay all lessons</label>
+      </div>
+      <ol id="stepList" class="stepList"></ol>
+    </section>
+    <section id="tab-concepts" class="panel hide">
+      <div class="panelHead"><h2>Concept-Wise Explanations</h2><span id="conceptCount">1 / 9</span></div>
+      <div id="conceptChips" class="chips"></div>
+      <div id="conceptDetail" class="detail"></div>
+      <div class="btnRow">
+        <button id="cPrev">&#9664; Prev</button><button id="cDemo">&#9654; Watch Animated Demo</button>
+        <button id="cListen">&#128266; Listen</button><button id="cNext">Next &#9654;</button>
+      </div>
+    </section>
+    <section id="tab-explore" class="panel hide">
+      <div class="panelHead"><h2>Transfer Runner</h2></div>
+      <div class="form">
+        <label>Start address <input id="exAddr" type="number" value="2000" min="0" max="9990"></label>
+        <label>Words (1-4) <input id="exWords" type="number" value="4" min="1" max="4"></label>
+        <label>Mode <select id="exMode"><option value="burst">Block (Burst)</option><option value="steal">Cycle Stealing</option></select></label>
+        <button id="exRun">&#9654; Run DMA transfer</button>
+      </div>
+      <div class="panelHead" style="margin-top:16px"><h2>Handshake Lab</h2><button id="labReset">Reset Lab</button></div>
+      <div id="labBtns" class="labBtns"></div>
+      <div id="labMsg" class="labMsg ok"></div>
+      <h3>Event log</h3>
+      <ol id="log" class="log"></ol>
+    </section>
+    <section id="tab-quiz" class="panel hide"><div id="quizBox"></div></section>
+  </aside>
+</main>
+
+<script src="scenes.js"></script>
+<script src="script.js"></script>
+<script src="studio.js"></script>
+</body>
+</html>
