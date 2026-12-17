@@ -1,0 +1,32 @@
+name: Build narrated video (AI voice)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install free AI voice engine
+        run: pip install edge-tts
+      - name: Create narrated video
+        run: python3 tools/add_ai_voice.py
+      - name: Keep a copy as a download
+        uses: actions/upload-artifact@v4
+        with:
+          name: dma_narrated_ai_voice
+          path: dma_narrated_ai_voice.mp4
+      - name: Save the video in the repository
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add dma_narrated_ai_voice.mp4
+          git commit -m "Add narrated video with AI voice" || echo "nothing to commit"
+          git push
